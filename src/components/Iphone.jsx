@@ -1,11 +1,17 @@
 import * as THREE from 'three';
-import React, { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { useGLTF, useTexture } from "@react-three/drei";
 
-function Iphone(props) {
-  const { nodes, materials } = useGLTF("/models/scene.glb");
+import scene from "../assets/scene.glb?url";
 
-  const texture = useTexture(props.item.img);
+const textures = import.meta.glob("../assets/images/*.webp", {
+  eager: true, import: "default", query: "?url",
+});
+
+function Iphone({ item, mobile, ...props }) {
+  const { nodes, materials } = useGLTF(scene, import.meta.env.DEV ? "/node_modules/three/examples/jsm/libs/draco/gltf/" : __DRACO_PATH__);
+
+  const texture = useTexture(textures[`../assets/images/${item.img}${mobile ? "-mobile" : ""}.webp`]);
 
     useEffect(() => {
       Object.entries(materials).map((material) => {
@@ -17,11 +23,11 @@ function Iphone(props) {
           material[0] !== "jlzuBkUzuJqgiAK" &&
           material[0] !== "xNrofRCqOXXHVZt"
         ) {
-          material[1].color = new THREE.Color(props.item.color[0]);
+          material[1].color = new THREE.Color(item.color[0]);
         }
         material[1].needsUpdate = true;
       });
-    }, [materials, props.item]);
+    }, [materials, item]);
   
   return (
     <group {...props} dispose={null}>
@@ -249,5 +255,3 @@ function Iphone(props) {
 }
 
 export default Iphone;
-
-useGLTF.preload("/models/scene.glb");

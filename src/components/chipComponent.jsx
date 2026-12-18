@@ -1,11 +1,10 @@
-import React, { useRef } from "react";
-import { chipImg, frameImg, frameVideo } from "../utils";
+import VisibleVideo from "./VisibleVideo";
+import { chipImg, frameImg } from "../utils";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { animateWithGsap } from "../utils/animations";
 
 const ChipComponent = () => {
-  const videoRef = useRef();
   useGSAP(() => {
     gsap.from("#chip", {
       scrollTrigger: {
@@ -30,7 +29,7 @@ const ChipComponent = () => {
     <section className="common-padding">
       <div className="screen-max-width">
         <div id="chip" className="flex-center w-full my-20">
-          <img src={chipImg} alt="chip" width={100} height={100} />
+          <img loading="lazy" decoding="async" src={chipImg} alt="chip" width={100} height={100} />
         </div>
 
         <div className="flex flex-col items-center">
@@ -39,7 +38,7 @@ const ChipComponent = () => {
           </h2>
           <p className="hiw-subtitle">
             {" "}
-            It's here. The biggest redesign in the history of Apple GPUs.
+            It’s here. The biggest redesign in the history of Apple GPUs.
           </p>
         </div>
 
@@ -49,22 +48,15 @@ const ChipComponent = () => {
             <div className="overflow-hidden">
               <img
                 src={frameImg}
+                loading="lazy"
+                decoding="async"
+                width={1392}
+                height={680}
                 alt="frame"
-                className="bg-transparent relative z-10"
+                className="bg-transparent pointer-events-none relative z-10"
               />
             </div>
-            <div className="hiw-video">
-              <video
-                className="pointer-events-none"
-                playsInline
-                preload="none"
-                muted
-                autoPlay
-                ref={videoRef}
-              >
-                <source src={frameVideo} type="video/mp4" />
-              </video>
-            </div>
+            <VisibleVideo name="frame" className="hiw-video" />
           </div>
 
           {/* title of the mobile model */}
@@ -77,7 +69,7 @@ const ChipComponent = () => {
                 A17 Pro is an entirely new class of iphone chip that delivers
                 our{" "}
                 <span className="text-white ">
-                  best Graphic performance by far
+                  advanced graphics performance
                 </span>
               </p>
 

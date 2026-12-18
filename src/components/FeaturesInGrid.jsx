@@ -1,25 +1,9 @@
-import gsap from 'gsap'
+import VisibleVideo from './VisibleVideo'
 import { useGSAP } from '@gsap/react'
-import React, { useRef } from 'react'
 import {animateWithGsap} from '../utils/animations'
-import {explore1Img, explore2Img, exploreVideo} from '../utils'
-import ScrollTrigger from 'gsap/all'
-gsap.registerPlugin(ScrollTrigger);
-
+import {explore1Img, explore2Img} from '../utils'
 const FeaturesInGrid = () => {
-        const Videoref = useRef(); 
-
     useGSAP(() => {
-        animateWithGsap('#exploreVideo', {
-            ScrollTrigger: {
-                trigger: '#explorerVideo',
-                toggleActions: 'play pause reverse restart',
-                start: '-10% bottom',
-            },
-            onComplete: () => {
-                Videoref.current.play();
-            }
-        })
         animateWithGsap('#features_title', { y:0, opacity:1})
         animateWithGsap(
             '.g_grow', 
@@ -49,16 +33,14 @@ const FeaturesInGrid = () => {
 
         <div className='flex-center flex-col sm:px-10'>
             <div className='relative h-[50vh] w-full flex items-center'>
-                <video playsInline id='exploreVideo' className='w-full h-full object-center object-cover' preload="none" muted autoPlay ref={Videoref}>
-                    <source src={exploreVideo} type='video/mp4' />
-                </video>
+                <VisibleVideo name="explore" className="relative w-full h-full" />
             </div>
 
             <div className='flex flex-col w-full relative'>
              <div className='feature-video-container'>
                 <div className='overflow-hidden flex-1 h-[50%]'>
-                    <img src={explore1Img} alt="titanium1" className='feature-video g_grow' />
-                    <img src={explore2Img} alt="titanium2" className='feature-video g_grow' />
+                    <img loading="lazy" decoding="async" src={explore1Img} alt="titanium1" className='feature-video g_grow' />
+                    <img loading="lazy" decoding="async" src={explore2Img} alt="titanium2" className='feature-video g_grow' />
                 </div>
              </div>
 
@@ -71,7 +53,7 @@ const FeaturesInGrid = () => {
                 </div>
 
                 <div className='flex-1 flex-center'>
-                    <p className='feature-text g_text'> Titanium hads one of the best strength to weight ratios of any metals, making these our {' '}
+                    <p className='feature-text g_text'> Titanium has a high strength-to-weight ratio, making these our {' '}
                     <span className='text-white '>Lightest Pro model ever. </span>
                     You will notice the difference the moment you pick one Up.
                     </p>                

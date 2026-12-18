@@ -1,57 +1,34 @@
-import hero from "/assets/images/hero.jpeg";
+import heroPoster from "../assets/images/hero.webp";
+import hero from "../assets/videos/hero.mp4";
+import smallHero from "../assets/videos/smallHero.mp4";
+import smallHeroPoster from "../assets/videos/smallHero.webp";
 
-export const heroImg = hero;
+export { heroPoster };
+export { default as appleImg } from "../assets/images/apple.svg";
+export { default as searchImg } from "../assets/images/search.svg";
+export { default as bagImg } from "../assets/images/bag.svg";
+export { default as watchImg } from "../assets/images/watch.svg";
+export { default as rightImg } from "../assets/images/right.svg";
+export { default as replayImg } from "../assets/images/replay.svg";
+export { default as playImg } from "../assets/images/play.svg";
+export { default as pauseImg } from "../assets/images/pause.svg";
+export { default as explore1Img } from "../assets/images/explore1.webp";
+export { default as explore2Img } from "../assets/images/explore2.webp";
+export { default as chipImg } from "../assets/images/chip.webp";
+export { default as frameImg } from "../assets/images/frame.webp";
 
-import hmv from "/assets/videos/hero.mp4";
-import smallmv from "/assets/videos/smallHero.mp4";
-import highlightFirstmv from "/assets/videos/highlight-first.mp4";
-import highlightSectmv from "/assets/videos/hightlight-third.mp4";
-import highlightThirdmv from "/assets/videos/hightlight-sec.mp4";
-import highlightFourthmv from "/assets/videos/hightlight-fourth.mp4";
-import exploremv from "/assets/videos/explore.mp4";
-import framemv from "/assets/videos/frame.mp4";
+// Vite emits hashed URLs. Importing a URL never fetches the clip itself.
+const clips = import.meta.glob("../assets/videos/*.{mp4,webp}", {
+  eager: true, import: "default", query: "?url",
+});
 
-import apple from "/assets/images/apple.svg";
-import search from "/assets/images/search.svg";
-import bag from "/assets/images/bag.svg";
-import watch from "/assets/images/watch.svg";
-import right from "/assets/images/right.svg";
-import replay from "/assets/images/replay.svg";
-import play from "/assets/images/play.svg";
-import pause from "/assets/images/pause.svg";
-
-import yellow from "/assets/images/yellow.jpg";
-import blue from "/assets/images/blue.jpg";
-import white from "/assets/images/white.jpg";
-import black from "/assets/images/black.jpg";
-import explore1 from "/assets/images/explore1.jpg";
-import explore2 from "/assets/images/explore2.jpg";
-import chip from "/assets/images/chip.jpeg";
-import frame from "/assets/images/frame.png";
-
-export const heroVideo = hmv;
-export const smallHeroVideo = smallmv;
-export const highlightFirstVideo = highlightFirstmv;
-export const highlightSecondVideo = highlightSectmv;
-export const highlightThirdVideo = highlightThirdmv;
-export const highlightFourthVideo = highlightFourthmv;
-export const exploreVideo = exploremv;
-export const frameVideo = framemv;
-
-export const appleImg = apple;
-export const searchImg = search;
-export const bagImg = bag;
-export const watchImg = watch;
-export const rightImg = right;
-export const replayImg = replay;
-export const playImg = play;
-export const pauseImg = pause;
-
-export const yellowImg = yellow;
-export const blueImg = blue;
-export const whiteImg = white;
-export const blackImg = black;
-export const explore1Img = explore1;
-export const explore2Img = explore2;
-export const chipImg = chip;
-export const frameImg = frame;
+export function clip(name, mobile) {
+  if (name === "hero") {
+    return mobile ? { src: smallHero, poster: smallHeroPoster } : { src: hero, poster: heroPoster };
+  }
+  const path = "../assets/videos/" + name;
+  return {
+    src: clips[path + (mobile ? "-mobile.mp4" : ".mp4")],
+    poster: clips[path + ".webp"],
+  };
+}

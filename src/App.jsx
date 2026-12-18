@@ -1,12 +1,12 @@
 import Hero from './components/Hero'
 import Highlight from './components/Highlight'
 import Navbar from './components/Navbar'
-import Model from './components/Model'
+import ModelSection from './components/ModelSection'
 import FeaturesInGrid from './components/FeaturesInGrid'
 import ChipComponent from './components/chipComponent'
 import Footer from './components/Footer'
 
-import * as Sentry from '@sentry/react'; 
+
 
 const App = () =>  {
 
@@ -16,7 +16,7 @@ const App = () =>  {
       <Navbar />
       <Hero />
       <Highlight />
-      <Model />
+      <ModelSection />
       <FeaturesInGrid />
       <ChipComponent />
       <Footer />
@@ -25,4 +25,4 @@ const App = () =>  {
   )
 }
 
-export default Sentry.withProfiler(App);
+export default App;
